@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stream Forge – 24 hr AI Gaming Edits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Exo+2&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+    :root {
+        --purple: #9d4edd;
+        --cyan: #00f5ff;
+        --dark: #0a0a1a;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: var(--dark);
+        color: #fff;
+        font-family: 'Exo 2', sans-serif;
+        line-height: 1.6;
+    }
+
+    header {
+        text-align: center;
+        padding: 2rem 1rem;
+        background: linear-gradient(180deg, #1a1a3a, transparent);
+    }
+
+    .logo {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        background: linear-gradient(90deg, var(--cyan), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .tag {
+        font-size: 1.2rem;
+        margin-top: .5rem;
+        opacity: .9;
+    }
+
+    .hero h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin: 2rem 0;
+        background: linear-gradient(90deg, var(--cyan), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.05);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        border: 1px solid rgba(157,78,221,.3);
+        transition: transform .3s;
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+    .form-section {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        text-align: center;
+    }
+
+        .form-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    input, button {
+        padding: 1rem;
+        border-radius: 12px;
+        border: none;
+        font-size: 1rem;
+    }
+
+    input {
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+    }
+
+    button {
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+    .small {
+        margin-top: .5rem;
+        opacity: .8;
+        font-size: .9rem;
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem;
+        background: #000;
+        font-size: .9rem;
+    }
+</style>
+<body>
+    <header>
+        <div class="logo">Stream Forge</div>
+        <p class="tag">Send VOD → Get YouTube-Ready in 24 hrs</p>
+    </header>
+
+    <section class="hero">
+        <h1>What You Get Per VOD</h1>
+        <div class="grid">
+            <div class="card">
+                <img src="https://i.imgur.com/9kJ7p2m.png" alt="Clips and Highlight">
+                <h3>10-15 Edited Clips + 10-min Highlight Vid</h3>
+                <p>AI-cuts hype moments, adds transitions/music for Shorts & long-form.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/3oL5vXj.png" alt="Thumbnail">
+                <h3>1 Pro Thumbnail</h3>
+                <p>Gaming-style, high-res, optimized for clicks.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/8mN2fQs.png" alt="SEO Pack">
+                <h3>SEO Pack</h3>
+                <p>3 titles, 1 description, 10-15 tags/hashtags, best post times.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>Drop Your VOD – We Forge the Rest</h2>
+        <form id="vodForm" enctype="multipart/form-data">
+            <input id="email" name="email" type="email" placeholder="Your email" required />
+            <input id="vod" name="vod" type="file" accept="video/*" required />
+            <button type="submit">SEND VOD – $75</button>
+        </form>
+        <p class="small">Max 2 GB • MP4/MOV • You'll get clips, highlight vid, thumbnail, SEO pack in 24 hrs</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Stream Forge • Built for gamers</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('vodForm');
+        const MAX_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = (form.elements['email'] || {}).value || '';
+            const file = (form.elements['vod'] || {}).files?.[0];
+
+            if (!file) {
+                alert('Pick a VOD first!');
+                return;
+            }
+
+            if (file.size > MAX_BYTES) {
+                alert('File too large — max 2 GB.');
+                return;
+            }
+
+            const data = new FormData();
+            data.append('email', email);
+            data.append('vod', file);
+
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Uploading…';
+
+            try {
+                const res = await fetch('https://api.streamforge.lol/upload', {
+                    method: 'POST',
+                    body: data
+                });
+
+                if (!res.ok) {
+                    const text = await res.text().catch(() => res.statusText);
+                    throw new Error(text || `HTTP ${res.status}`);
+                }
+
+                const json = await res.json().catch(() => ({}));
+                alert(json.message || "Sent! You'll get 10-15 clips, 10-min highlight, thumbnail, SEO pack in 24 hrs.");
+                form.reset();
+            } catch (err) {
+                console.error(err);
+                alert('Upload failed — try again or DM me on Discord');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
